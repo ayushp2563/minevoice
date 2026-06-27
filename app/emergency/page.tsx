@@ -207,13 +207,13 @@ function EmergencyContent() {
   const planLines = plan.split("\n").filter((line) => line.trim().length > 0);
 
   return (
-    <main className="min-h-[calc(100vh-73px)] bg-[radial-gradient(circle_at_top,#ef444433,transparent_35%),#020617] px-6 py-8 text-slate-100">
+    <main className="min-h-[calc(100vh-73px)] bg-[radial-gradient(circle_at_top,#ef444433,transparent_35%),#020617] px-4 py-6 text-slate-100 sm:px-6 sm:py-8">
       <section className="mx-auto max-w-6xl">
-        <div className="rounded-[2rem] border border-red-500/40 bg-red-600/15 p-6 shadow-2xl shadow-red-950/30">
-          <p className="text-sm font-black uppercase tracking-[0.35em] text-red-200">
+        <div className="rounded-[1.5rem] border border-red-500/40 bg-red-600/15 p-5 shadow-2xl shadow-red-950/30 sm:rounded-[2rem] sm:p-6">
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-red-200 sm:text-sm sm:tracking-[0.35em]">
             EMERGENCY BROADCAST SYSTEM
           </p>
-          <h1 className="mt-3 text-4xl font-black text-white md:text-6xl">
+          <h1 className="mt-3 text-3xl font-black text-white sm:text-4xl md:text-6xl">
             Evacuation Broadcast
           </h1>
           <p className="mt-3 max-w-3xl text-red-100/80">
@@ -221,11 +221,11 @@ function EmergencyContent() {
           </p>
         </div>
 
-        <section className="mt-6 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+        <section className="mt-6 grid gap-6 xl:grid-cols-[0.85fr_1.15fr]">
           <div className="space-y-6">
-            <div className="rounded-[2rem] border border-white/10 bg-slate-950/80 p-6">
+            <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/80 p-5 sm:rounded-[2rem] sm:p-6">
               <h2 className="text-xl font-bold">Broadcast Zones</h2>
-              <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {zones.map((zone) => (
                   <label
                     key={zone}
@@ -243,7 +243,7 @@ function EmergencyContent() {
               </div>
             </div>
 
-            <label className="block rounded-[2rem] border border-white/10 bg-slate-950/80 p-6">
+            <label className="block rounded-[1.5rem] border border-white/10 bg-slate-950/80 p-5 sm:rounded-[2rem] sm:p-6">
               <span className="text-xl font-bold">Hazard Type</span>
               <select
                 value={hazardType}
@@ -262,7 +262,7 @@ function EmergencyContent() {
               type="button"
               onClick={generateAndBroadcast}
               disabled={isGenerating}
-              className="w-full animate-pulse rounded-[2rem] bg-red-600 px-6 py-5 text-xl font-black text-white shadow-2xl shadow-red-950/40 hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full animate-pulse rounded-[1.5rem] bg-red-600 px-5 py-4 text-lg font-black text-white shadow-2xl shadow-red-950/40 hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-[2rem] sm:px-6 sm:py-5 sm:text-xl"
             >
               {isGenerating ? "Generating..." : "Generate & Broadcast"}
             </button>
@@ -270,7 +270,7 @@ function EmergencyContent() {
             <button
               type="button"
               onClick={testVisualAlert}
-              className="w-full rounded-[2rem] border border-red-400/40 bg-red-500/10 px-6 py-4 text-lg font-black text-red-100 hover:bg-red-500/20"
+              className="w-full rounded-[1.5rem] border border-red-400/40 bg-red-500/10 px-5 py-4 text-base font-black text-red-100 hover:bg-red-500/20 sm:rounded-[2rem] sm:px-6 sm:text-lg"
             >
               Test Visual Alert
             </button>
@@ -282,10 +282,10 @@ function EmergencyContent() {
             )}
           </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-slate-950/80 p-6">
+          <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/80 p-5 sm:rounded-[2rem] sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-2xl font-bold">Generated Evacuation Plan</h2>
+                <h2 className="text-xl font-bold sm:text-2xl">Generated Evacuation Plan</h2>
                 {broadcastZones.length > 0 && (
                   <p className="mt-1 text-sm text-red-200">
                     Broadcasting to: {broadcastZones.join(", ")}
@@ -306,15 +306,15 @@ function EmergencyContent() {
             {isSpeaking && <Waveform />}
 
             {plan && (
-              <div className="mt-5 rounded-3xl border border-red-400/40 bg-red-600 p-5 text-center text-2xl font-black uppercase text-white">
+              <div className="mt-5 rounded-3xl border border-red-400/40 bg-red-600 p-4 text-center text-xl font-black uppercase text-white sm:p-5 sm:text-2xl">
                 ⚠️ {workers.length} WORKERS UNDERGROUND IN AFFECTED ZONES
               </div>
             )}
 
             {plan && (
               <div className="mt-5 rounded-3xl border border-white/10 bg-slate-950 p-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-xl font-black text-white">Workers Underground</h3>
+                <div className="grid gap-3 sm:flex sm:items-center sm:justify-between">
+                  <h3 className="text-lg font-black text-white sm:text-xl">Workers Underground</h3>
                   <p className="rounded-full bg-emerald-400/15 px-4 py-2 text-sm font-black text-emerald-200">
                     SURFACE MUSTER POINT: {evacuatedWorkerIds.length} of {workers.length} confirmed
                   </p>
@@ -327,7 +327,7 @@ function EmergencyContent() {
                         <div
                           key={worker.id}
                           className={[
-                            "flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4",
+                            "grid gap-3 rounded-2xl border p-4 sm:flex sm:items-center sm:justify-between",
                             isEvacuated
                               ? "border-emerald-400/40 bg-emerald-500/20"
                               : worker.is_deaf
@@ -336,7 +336,7 @@ function EmergencyContent() {
                           ].join(" ")}
                         >
                           <div>
-                            <p className="text-lg font-black text-white">
+                            <p className="text-base font-black text-white sm:text-lg">
                               {worker.is_deaf && "👁️ "}
                               {worker.name}
                             </p>
@@ -352,7 +352,7 @@ function EmergencyContent() {
                             <button
                               type="button"
                               onClick={() => markWorkerEvacuated(worker.id)}
-                              className="rounded-full bg-emerald-400 px-4 py-2 text-sm font-black text-slate-950 hover:bg-emerald-300"
+                              className="w-full rounded-full bg-emerald-400 px-4 py-2 text-sm font-black text-slate-950 hover:bg-emerald-300 sm:w-auto"
                             >
                               ✓ Mark Worker Evacuated
                             </button>
@@ -371,18 +371,18 @@ function EmergencyContent() {
 
             {deafWorkers.length > 0 && (
               <div className="mt-5 rounded-3xl border-2 border-yellow-300 bg-yellow-400/15 p-5 text-yellow-50">
-                <p className="text-xl font-black">
+                <p className="text-lg font-black sm:text-xl">
                   VISUAL ALERT ACTIVE FOR: {deafWorkers.join(", ")}
                 </p>
-                <p className="mt-2 text-lg font-semibold">
+                <p className="mt-2 text-base font-semibold sm:text-lg">
                   Buddy system activated — nearest worker assigned to assist
                 </p>
               </div>
             )}
 
             {plan && (
-              <div className="mt-5 overflow-hidden rounded-3xl border border-white/10 bg-slate-950">
-                <table className="w-full text-left text-sm">
+              <div className="mt-5 overflow-x-auto rounded-3xl border border-white/10 bg-slate-950">
+                <table className="w-full min-w-[640px] text-left text-sm">
                   <thead className="bg-white/10 text-xs uppercase tracking-[0.2em] text-slate-400">
                     <tr>
                       <th className="px-4 py-3">Level</th>
@@ -420,7 +420,7 @@ function EmergencyContent() {
               </div>
             )}
 
-            <div className="mt-5 min-h-80 rounded-3xl border border-white/10 bg-white p-5 text-xl leading-9 text-slate-950">
+            <div className="mt-5 min-h-64 rounded-3xl border border-white/10 bg-white p-4 text-lg leading-8 text-slate-950 sm:min-h-80 sm:p-5 sm:text-xl sm:leading-9">
               {plan ? (
                 <div className="space-y-3">
                   {planLines.map((line, lineIndex) => (
@@ -455,11 +455,11 @@ function EmergencyContent() {
 
 function EmergencyFallback() {
   return (
-    <main className="min-h-[calc(100vh-73px)] bg-[radial-gradient(circle_at_top,#ef444433,transparent_35%),#020617] px-6 py-8 text-slate-100">
+    <main className="min-h-[calc(100vh-73px)] bg-[radial-gradient(circle_at_top,#ef444433,transparent_35%),#020617] px-4 py-6 text-slate-100 sm:px-6 sm:py-8">
       <section className="mx-auto max-w-6xl">
-        <div className="rounded-[2rem] border border-red-500/40 bg-red-600/15 p-6">
+        <div className="rounded-[1.5rem] border border-red-500/40 bg-red-600/15 p-5 sm:rounded-[2rem] sm:p-6">
           <div className="h-5 w-72 animate-pulse rounded bg-red-300/30" />
-          <div className="mt-5 h-12 w-96 animate-pulse rounded-xl bg-red-300/20" />
+          <div className="mt-5 h-12 w-full max-w-96 animate-pulse rounded-xl bg-red-300/20" />
         </div>
       </section>
     </main>

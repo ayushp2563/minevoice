@@ -17,15 +17,15 @@ export default async function IncidentsPage({ searchParams }: PageProps) {
   });
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-10">
+    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
       <div className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-300 sm:text-sm sm:tracking-[0.3em]">
           TiDB Incident Search
         </p>
-        <h1 className="mt-2 text-4xl font-black">All Incidents</h1>
+        <h1 className="mt-2 text-3xl font-black sm:text-4xl">All Incidents</h1>
       </div>
 
-      <form className="mb-6 grid gap-3 rounded-3xl border border-white/10 bg-white/[0.04] p-4 md:grid-cols-4">
+      <form className="mb-6 grid gap-3 rounded-3xl border border-white/10 bg-white/[0.04] p-4 sm:grid-cols-2 lg:grid-cols-4">
         <select
           name="severity"
           defaultValue={severity}
@@ -55,7 +55,7 @@ export default async function IncidentsPage({ searchParams }: PageProps) {
         </button>
       </form>
 
-      <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04]">
+      <div className="overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.04]">
         <table className="w-full min-w-[900px] text-left text-sm">
           <thead className="bg-white/10 text-xs uppercase tracking-widest text-slate-400">
             <tr>

@@ -152,43 +152,44 @@ export default function VisualAlertMode() {
       <button
         type="button"
         onClick={() => activateAlert()}
-        className="fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-full border border-white/15 bg-slate-950 px-4 py-3 text-sm font-black text-white shadow-2xl shadow-black/40 hover:bg-slate-900"
+        className="fixed bottom-4 left-4 z-40 flex items-center gap-2 rounded-full border border-white/15 bg-slate-950 px-3 py-3 text-sm font-black text-white shadow-2xl shadow-black/40 hover:bg-slate-900 sm:bottom-5 sm:left-5 sm:px-4"
       >
         <Eye className="h-5 w-5 text-cyan-300" />
-        Visual Mode
+        <span className="hidden sm:inline">Visual Mode</span>
+        <span className="sm:hidden">Visual</span>
       </button>
 
       {isActive && (
         <div
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-center text-white transition-colors duration-150"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto px-4 py-24 text-center text-white transition-colors duration-150 sm:px-6"
           style={{ backgroundColor: background }}
         >
           <button
             type="button"
             onClick={closeAlert}
-            className="absolute right-5 top-5 rounded-full bg-black/70 px-4 py-2 text-sm font-black text-white"
+            className="absolute right-4 top-4 rounded-full bg-black/70 px-3 py-2 text-xs font-black text-white sm:right-5 sm:top-5 sm:px-4 sm:text-sm"
           >
             ESC to exit visual mode
           </button>
 
           <div className="max-w-6xl">
-            <p className="text-6xl font-black leading-tight md:text-8xl">
+            <p className="text-4xl font-black leading-tight sm:text-6xl md:text-8xl">
               ⚠️ EVACUATE NOW
             </p>
-            <p className="mt-8 text-5xl font-black leading-tight md:text-7xl">
+            <p className="mt-6 break-words text-3xl font-black leading-tight sm:mt-8 sm:text-5xl md:text-7xl">
               {headline}
             </p>
-            <p className="mt-8 animate-pulse text-5xl font-black md:text-7xl">
+            <p className="mt-6 animate-pulse break-words text-3xl font-black sm:mt-8 sm:text-5xl md:text-7xl">
               USE {alert.exitRoute}
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-8 text-4xl font-black md:text-6xl">
+            <div className="mt-8 grid justify-center gap-4 text-2xl font-black sm:mt-10 sm:flex sm:flex-wrap sm:gap-8 sm:text-4xl md:text-6xl">
               <span>→ NORTH EXIT</span>
               <span>↑ SURFACE</span>
               <span>← SHAFT ACCESS</span>
             </div>
           </div>
 
-          <time className="absolute bottom-8 text-6xl font-black tabular-nums md:text-8xl">
+          <time className="absolute bottom-6 text-4xl font-black tabular-nums sm:bottom-8 sm:text-6xl md:text-8xl">
             {now.toLocaleTimeString([], {
               hour: "2-digit",
               minute: "2-digit",

@@ -106,13 +106,13 @@ export default function DashboardPage() {
 
   return (
     <main className="min-h-[calc(100vh-73px)] bg-[radial-gradient(circle_at_top_right,#f9731624,transparent_32%),radial-gradient(circle_at_bottom_left,#22d3ee16,transparent_30%),#020617]">
-      <section className="mx-auto max-w-7xl px-6 py-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+        <div className="mb-8 grid gap-4 sm:flex sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-300 sm:text-sm sm:tracking-[0.3em]">
               Mining Safety Command
             </p>
-            <h1 className="mt-2 text-4xl font-black tracking-tight text-white md:text-5xl">
+            <h1 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
               Live Incident Dashboard
             </h1>
             <p className="mt-3 max-w-2xl text-slate-400">
@@ -122,7 +122,7 @@ export default function DashboardPage() {
           </div>
           <Link
             href="/report"
-            className="rounded-full bg-amber-400 px-5 py-3 font-semibold text-slate-950 shadow-lg shadow-amber-950/30 hover:bg-amber-300"
+            className="rounded-full bg-amber-400 px-5 py-3 text-center font-semibold text-slate-950 shadow-lg shadow-amber-950/30 hover:bg-amber-300"
           >
             New Voice Report
           </Link>
@@ -138,7 +138,7 @@ export default function DashboardPage() {
           <DashboardSkeleton />
         ) : (
           <>
-            <section className="grid gap-4 md:grid-cols-4">
+            <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <StatCard
                 label="Total Incidents"
                 value={incidents.length}
@@ -165,7 +165,7 @@ export default function DashboardPage() {
               />
             </section>
 
-            <section className="mt-6 grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
+            <section className="mt-6 grid gap-6 xl:grid-cols-[0.82fr_1.18fr]">
               <IncidentFeed incidents={latest} />
               <ZoneMap />
             </section>
@@ -179,7 +179,7 @@ export default function DashboardPage() {
 function DashboardSkeleton() {
   return (
     <>
-      <section className="grid gap-4 md:grid-cols-4">
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
           <div
             key={index}
@@ -191,7 +191,7 @@ function DashboardSkeleton() {
           </div>
         ))}
       </section>
-      <section className="mt-6 grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
+      <section className="mt-6 grid gap-6 xl:grid-cols-[0.82fr_1.18fr]">
         <div className="rounded-[2rem] border border-white/10 bg-slate-950/80 p-5">
           <div className="h-7 w-44 animate-pulse rounded bg-gray-800" />
           <div className="mt-5 space-y-3">
@@ -217,10 +217,10 @@ function DashboardSkeleton() {
 
 function IncidentFeed({ incidents }: { incidents: Incident[] }) {
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-slate-950/80 p-5 shadow-2xl shadow-black/30 backdrop-blur">
+    <section className="rounded-[1.5rem] border border-white/10 bg-slate-950/80 p-4 shadow-2xl shadow-black/30 backdrop-blur sm:rounded-[2rem] sm:p-5">
       <div className="mb-5 flex items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-white">Incident Feed</h2>
+          <h2 className="text-xl font-bold text-white sm:text-2xl">Incident Feed</h2>
           <p className="text-sm text-slate-400">Latest worker safety reports</p>
         </div>
         <Link href="/incidents" className="text-sm font-semibold text-amber-300">
@@ -234,8 +234,8 @@ function IncidentFeed({ incidents }: { incidents: Incident[] }) {
             key={incident.id}
             className="group rounded-3xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-amber-300/40 hover:bg-white/[0.07]"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
+            <div className="grid gap-3 sm:flex sm:items-start sm:justify-between sm:gap-4">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-semibold text-white">{incident.location}</p>
                   <span className={statusBadge(incident.status)}>
@@ -246,11 +246,11 @@ function IncidentFeed({ incidents }: { incidents: Incident[] }) {
                   {incident.description}
                 </p>
               </div>
-              <span className={severityBadge(incident.severity)}>
+              <span className={`${severityBadge(incident.severity)} w-fit`}>
                 S{incident.severity}
               </span>
             </div>
-            <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs text-slate-500">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs text-slate-500">
               <span>{incident.worker_id}</span>
               <time dateTime={incident.created_at}>
                 {new Date(incident.created_at).toLocaleTimeString([], {
@@ -276,10 +276,10 @@ function IncidentFeed({ incidents }: { incidents: Incident[] }) {
 
 function ZoneMap() {
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-slate-950/70 p-5 shadow-2xl shadow-black/30 backdrop-blur">
+    <section className="rounded-[1.5rem] border border-white/10 bg-slate-950/70 p-4 shadow-2xl shadow-black/30 backdrop-blur sm:rounded-[2rem] sm:p-5">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-white">Zone Risk Map</h2>
+          <h2 className="text-xl font-bold text-white sm:text-2xl">Zone Risk Map</h2>
           <p className="text-sm text-slate-400">
             Placeholder mine layout with colored severity zones
           </p>
@@ -299,7 +299,7 @@ function ZoneMap() {
 
       <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(135deg,#0f172a_0%,#020617_55%,#111827_100%)] p-4">
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:48px_48px]" />
-        <div className="relative grid min-h-[520px] grid-cols-6 grid-rows-6 gap-3">
+        <div className="relative grid min-h-[420px] grid-cols-1 gap-3 sm:min-h-[520px] sm:grid-cols-6 sm:grid-rows-6">
           {zones.map((zone, index) => (
             <div
               key={zone.name}
@@ -315,13 +315,13 @@ function ZoneMap() {
                   <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/70">
                     Zone {index + 1}
                   </p>
-                  <h3 className="mt-2 text-xl font-black text-white">
+                  <h3 className="mt-2 text-lg font-black text-white sm:text-xl">
                     {zone.name}
                   </h3>
                 </div>
                 <div>
                   <p className="text-sm text-white/75">{zone.status}</p>
-                  <p className="mt-1 text-3xl font-black text-white">
+                  <p className="mt-1 text-2xl font-black text-white sm:text-3xl">
                     {zone.level}/5
                   </p>
                 </div>
@@ -329,7 +329,7 @@ function ZoneMap() {
             </div>
           ))}
 
-          <div className="col-span-6 row-start-6 rounded-3xl border border-dashed border-cyan-300/30 bg-cyan-300/10 p-4">
+          <div className="rounded-3xl border border-dashed border-cyan-300/30 bg-cyan-300/10 p-4 sm:col-span-6 sm:row-start-6">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">
               Main Haulage Tunnel
             </p>
@@ -363,12 +363,12 @@ function StatCard({
 
   return (
     <div
-      className={`rounded-[2rem] border p-6 shadow-xl backdrop-blur ${tones[tone]}`}
+      className={`rounded-[1.5rem] border p-5 shadow-xl backdrop-blur sm:rounded-[2rem] sm:p-6 ${tones[tone]}`}
     >
       <p className="text-sm font-semibold uppercase tracking-[0.22em] opacity-80">
         {label}
       </p>
-      <p className="mt-4 text-5xl font-black text-white">{value}</p>
+      <p className="mt-4 text-4xl font-black text-white sm:text-5xl">{value}</p>
       <p className="mt-3 text-sm opacity-75">{helper}</p>
     </div>
   );
@@ -376,12 +376,12 @@ function StatCard({
 
 function zoneGridClass(index: number) {
   const classes = [
-    "col-span-3 row-span-2",
-    "col-span-3 row-span-3",
-    "col-span-2 row-span-2",
-    "col-span-2 row-span-2",
-    "col-span-2 row-span-1",
-    "col-span-3 row-span-1",
+    "sm:col-span-3 sm:row-span-2",
+    "sm:col-span-3 sm:row-span-3",
+    "sm:col-span-2 sm:row-span-2",
+    "sm:col-span-2 sm:row-span-2",
+    "sm:col-span-2 sm:row-span-1",
+    "sm:col-span-3 sm:row-span-1",
   ];
 
   return classes[index] ?? "col-span-2 row-span-2";

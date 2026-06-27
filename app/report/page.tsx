@@ -155,12 +155,12 @@ export default function ReportPage() {
   const isBusy = ["transcribing", "analyzing", "saving"].includes(step);
 
   return (
-    <main className="mx-auto grid max-w-7xl gap-8 px-6 py-10 lg:grid-cols-[0.9fr_1.1fr]">
-      <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-300">
+    <main className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+      <section className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5 sm:rounded-[2rem] sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-300 sm:text-sm sm:tracking-[0.3em]">
           Worker Voice Report
         </p>
-        <h1 className="mt-2 text-4xl font-black">Report a Hazard</h1>
+        <h1 className="mt-2 text-3xl font-black sm:text-4xl">Report a Hazard</h1>
         <p className="mt-3 text-slate-300">
           Use the mic for a hands-free report, or type the transcription
           directly for demo fallback.
@@ -189,7 +189,7 @@ export default function ReportPage() {
           {step === "recording" ? (
             <button
               onClick={stopRecording}
-              className="flex h-48 w-48 items-center justify-center rounded-full bg-red-500 text-xl font-black text-white shadow-2xl shadow-red-950/40"
+              className="flex h-36 w-36 items-center justify-center rounded-full bg-red-500 text-lg font-black text-white shadow-2xl shadow-red-950/40 sm:h-48 sm:w-48 sm:text-xl"
             >
               Stop
             </button>
@@ -197,7 +197,7 @@ export default function ReportPage() {
             <button
               onClick={startRecording}
               disabled={isBusy}
-              className="flex h-48 w-48 items-center justify-center rounded-full bg-amber-400 text-xl font-black text-slate-950 shadow-2xl shadow-amber-950/40 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-36 w-36 items-center justify-center rounded-full bg-amber-400 text-lg font-black text-slate-950 shadow-2xl shadow-amber-950/40 disabled:cursor-not-allowed disabled:opacity-50 sm:h-48 sm:w-48 sm:text-xl"
             >
               Mic
             </button>
@@ -207,11 +207,11 @@ export default function ReportPage() {
         <p className="mt-5 text-center text-sm capitalize text-slate-400">
           Status: {step.replace("_", " ")}
         </p>
-        <div className="mt-6 rounded-2xl border border-white/10 bg-slate-950 p-5">
+        <div className="mt-6 rounded-2xl border border-white/10 bg-slate-950 p-4 sm:p-5">
           <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
             Transcription
           </h2>
-          <p className="mt-3 min-h-20 whitespace-pre-wrap text-lg leading-8 text-slate-100">
+          <p className="mt-3 min-h-20 whitespace-pre-wrap text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
             {transcription || "Speak a hazard report, then stop recording to see text here."}
           </p>
           {process.env.NODE_ENV === "development" && (
@@ -237,13 +237,13 @@ export default function ReportPage() {
       </section>
 
       <section className="space-y-6">
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">Transcription Preview</h2>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5 sm:rounded-[2rem] sm:p-6">
+          <div className="mb-3 grid gap-3 sm:flex sm:items-center sm:justify-between">
+            <h2 className="text-xl font-bold sm:text-2xl">Transcription Preview</h2>
             <button
               onClick={() => analyzeText()}
               disabled={isBusy || !transcription.trim()}
-              className="rounded-full border border-white/10 px-4 py-2 text-sm font-semibold disabled:opacity-50"
+              className="rounded-full border border-white/10 px-4 py-2 text-sm font-semibold disabled:opacity-50 sm:w-auto"
             >
               Analyze Text
             </button>
@@ -257,11 +257,11 @@ export default function ReportPage() {
           />
         </div>
 
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
-          <h2 className="text-2xl font-bold">AI Safety Assessment</h2>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5 sm:rounded-[2rem] sm:p-6">
+          <h2 className="text-xl font-bold sm:text-2xl">AI Safety Assessment</h2>
           {analysis ? (
             <div className="mt-4 space-y-4">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded-full bg-amber-400 px-4 py-2 font-black text-slate-950">
                   Severity {analysis.severity}/5
                 </span>
@@ -321,7 +321,7 @@ export default function ReportPage() {
         </div>
 
         {savedIncident && (
-          <div className="rounded-[2rem] border border-emerald-400/30 bg-emerald-400/10 p-6 text-emerald-100">
+          <div className="rounded-[1.5rem] border border-emerald-400/30 bg-emerald-400/10 p-5 text-emerald-100 sm:rounded-[2rem] sm:p-6">
             Saved incident #{savedIncident.id} for {savedIncident.location}.
           </div>
         )}
