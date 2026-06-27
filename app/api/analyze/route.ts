@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const context = await loadRagContext();
+  const context = await loadRagContext(text);
   const apiKey = process.env.NVIDIA_API_KEY;
 
   if (!apiKey || apiKey === "your_key_here") {
@@ -74,11 +74,14 @@ export async function POST(request: Request) {
     });
 
     const content = completion.choices[0]?.message.content ?? "{}";
-    const parsed = parseAnalysis(content);
+    const parsed = parseAnalysis(content, text);
 
     return NextResponse.json({
       severity: parsed.severity,
       recommendation: parsed.recommendation,
+      regulation_ref: parsed.regulation_ref,
+      hazard_type: parsed.hazard_type,
+      location: parsed.location,
       similar_incidents: context.similarIncidents,
       source: "nemotron",
     });
@@ -98,20 +101,32 @@ export async function POST(request: Request) {
   }
 }
 
-async function loadRagContext() {
+async function loadRagContext(text: string) {
   try {
     await ensureDatabase();
+    const terms = analysisTerms(text);
+    const protocolTerms = terms.length > 0 ? terms : ["general"];
 
     const [protocols] = await db.query<ProtocolRow[]>(
-      "SELECT * FROM safety_protocols ORDER BY id LIMIT 10",
+      `SELECT * FROM safety_protocols
+       WHERE ${protocolTerms.map(() => "LOWER(hazard_type) LIKE ? OR LOWER(protocol) LIKE ?").join(" OR ")}
+       ORDER BY id
+       LIMIT 10`,
+      protocolTerms.flatMap((term) => [`%${term}%`, `%${term}%`]),
     );
-    const [incidents] = await db.query<IncidentRow[]>(
-      "SELECT * FROM incidents ORDER BY created_at DESC LIMIT 3",
-    );
-
+    const [matchedIncidents] =
+      terms.length > 0
+        ? await db.query<IncidentRow[]>(
+            `SELECT * FROM incidents
+             WHERE ${terms.map(() => "LOWER(location) LIKE ? OR LOWER(description) LIKE ?").join(" OR ")}
+             ORDER BY severity DESC, created_at DESC
+             LIMIT 3`,
+            terms.flatMap((term) => [`%${term}%`, `%${term}%`]),
+          )
+        : [[] as IncidentRow[]];
     return {
-      protocols,
-      similarIncidents: incidents.map((incident) => ({
+      protocols: protocols.length > 0 ? protocols : [],
+      similarIncidents: matchedIncidents.map((incident) => ({
         ...incident,
         created_at:
           incident.created_at instanceof Date
@@ -150,9 +165,11 @@ async function createCompletionWithFallback(
             role: "user",
             content: [
               "Return strict JSON with keys: severity, recommendation.",
+              "Also include keys: regulation_ref, hazard_type, location.",
+              "Pick the most relevant Ontario Reg 854 reference from the safety context.",
               `Hazard report: ${context.text}`,
               `Safety protocol context: ${JSON.stringify(context.protocols)}`,
-              `Similar incident context: ${JSON.stringify(context.similarIncidents)}`,
+              `Matched incident context: ${JSON.stringify(context.similarIncidents)}`,
             ].join("\n\n"),
           },
         ],
@@ -184,6 +201,42 @@ function heuristicAnalysis(text: string) {
     hazard_type: hazard.hazard_type,
     location: extractLocation(text),
   };
+}
+
+function analysisTerms(text: string) {
+  const normalized = text.toLowerCase();
+  const terms = new Set<string>();
+
+  for (const term of [
+    "rock",
+    "rockfall",
+    "roof",
+    "collapse",
+    "ground",
+    "gas",
+    "smell",
+    "ventilation",
+    "electrical",
+    "water",
+    "flood",
+    "fire",
+  ]) {
+    if (normalized.includes(term)) {
+      terms.add(term);
+    }
+  }
+
+  if (normalized.includes("rock") || normalized.includes("falling")) {
+    terms.add("ground");
+    terms.add("loose");
+  }
+
+  const levelMatch = normalized.match(/level\s+(\w+|\d+)/);
+  if (levelMatch) {
+    terms.add(`level ${levelMatch[1]}`);
+  }
+
+  return [...terms];
 }
 
 function getErrorProperty(error: unknown, key: string) {
@@ -278,6 +331,7 @@ function extractLocation(text: string) {
   const locationPatterns = [
     /\b(?:at|near|in|by)\s+([A-Z][\w\s-]*(?:Level|Drift|Shaft|Ramp|Bay|Station|Raise|Crusher|Surface)[\w\s-]*)/i,
     /\b(Level\s+\d+\s+[A-Z][\w\s-]*)/i,
+    /\b(Level\s+(?:one|two|three|four|five))\b/i,
     /\b([A-Z][\w\s-]*(?:Drift|Shaft|Ramp|Bay|Station|Raise|Crusher|Surface)[\w\s-]*)/i,
   ];
 
@@ -303,26 +357,38 @@ function toTitleCase(value: string) {
     .join(" ");
 }
 
-function parseAnalysis(content: string) {
+function parseAnalysis(content: string, text: string) {
   try {
     const jsonStart = content.indexOf("{");
     const jsonEnd = content.lastIndexOf("}");
     const parsed = JSON.parse(content.slice(jsonStart, jsonEnd + 1)) as {
       severity?: number;
       recommendation?: string;
+      regulation_ref?: string;
+      hazard_type?: string;
+      location?: string;
     };
+
+    const reportedLocation = extractLocation(text);
 
     return {
       severity: clampSeverity(Number(parsed.severity)),
       recommendation:
         parsed.recommendation ||
         "Isolate the hazard and notify the supervisor for immediate assessment.",
+      regulation_ref: parsed.regulation_ref || "Ontario Reg 854 s.45",
+      hazard_type: parsed.hazard_type || "General Hazard",
+      location:
+        reportedLocation !== "Unknown" ? reportedLocation : parsed.location || "Unknown",
     };
   } catch {
     return {
       severity: 3,
       recommendation:
         "Isolate the hazard and notify the supervisor for immediate assessment.",
+      regulation_ref: "Ontario Reg 854 s.45",
+      hazard_type: "General Hazard",
+      location: "Unknown",
     };
   }
 }

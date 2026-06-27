@@ -30,5 +30,9 @@ export type SafetyProtocol = {
 export type AnalysisResult = {
   severity: number;
   recommendation: string;
+  regulation_ref?: string;
+  hazard_type?: string;
+  location?: string;
   similar_incidents: Incident[];
+  source?: "nemotron" | "mock";
 };

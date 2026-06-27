@@ -266,8 +266,18 @@ export default function ReportPage() {
                   Severity {analysis.severity}/5
                 </span>
                 <span className="text-sm text-slate-400">
-                  Nemotron mining safety analysis
+                  {analysis.source === "mock"
+                    ? "Local safety fallback"
+                    : "Nemotron mining safety analysis"}
                 </span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <InfoPill label="Hazard" value={analysis.hazard_type ?? "Unknown"} />
+                <InfoPill label="Location" value={analysis.location ?? "Unknown"} />
+                <InfoPill
+                  label="Regulation"
+                  value={analysis.regulation_ref ?? "Ontario Reg 854"}
+                />
               </div>
               <p className="rounded-2xl bg-slate-950 p-4 text-slate-200">
                 {analysis.recommendation}
@@ -275,17 +285,23 @@ export default function ReportPage() {
               <div>
                 <h3 className="font-semibold">Similar Past Incidents</h3>
                 <div className="mt-3 space-y-2">
-                  {analysis.similar_incidents.map((incident) => (
-                    <div
-                      key={incident.id}
-                      className="rounded-2xl border border-white/10 p-3 text-sm text-slate-300"
-                    >
-                      <span className="font-semibold text-white">
-                        {incident.location}:
-                      </span>{" "}
-                      {incident.description}
-                    </div>
-                  ))}
+                  {analysis.similar_incidents.length > 0 ? (
+                    analysis.similar_incidents.map((incident) => (
+                      <div
+                        key={incident.id}
+                        className="rounded-2xl border border-white/10 p-3 text-sm text-slate-300"
+                      >
+                        <span className="font-semibold text-white">
+                          {incident.location}:
+                        </span>{" "}
+                        {incident.description}
+                      </div>
+                    ))
+                  ) : (
+                    <p className="rounded-2xl border border-white/10 p-3 text-sm text-slate-400">
+                      No matched past incidents found.
+                    </p>
+                  )}
                 </div>
               </div>
               <button
@@ -345,4 +361,15 @@ function extensionForMime(mimeType: string) {
   }
 
   return "webm";
+}
+
+function InfoPill({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-slate-950 p-3">
+      <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+        {label}
+      </p>
+      <p className="mt-1 font-semibold text-white">{value}</p>
+    </div>
+  );
 }
